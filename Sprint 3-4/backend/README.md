@@ -2,6 +2,9 @@
 
 API RESTful completa construida con el stack MERN (Node.js, Express, MongoDB, Mongoose) con autenticación basada en JWT, contraseñas hasheadas con bcrypt, gestión de catálogo, procesamiento de pedidos del carrito de compras y pruebas unitarias automatizadas con Jest.
 
+- 🚀 **API Pública Desplegada en Render:** [https://muebleria-hermanos-jota-backend-wbyx.onrender.com](https://muebleria-hermanos-jota-backend-wbyx.onrender.com)
+- 📖 **Documentación para Frontend:** [docs/API.md](docs/API.md)
+
 ---
 
 ## 🛠️ Tecnologías y Arquitectura
