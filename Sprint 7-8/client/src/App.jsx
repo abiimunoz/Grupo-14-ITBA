@@ -9,6 +9,8 @@ import ContactForm from "./components/ContactForm";
 import CrearProducto from "./pages/CrearProducto";
 import EditarProducto from "./pages/EditarProducto";
 import PaginaNoEncontrada from "./pages/PaginaNoEncontrada";
+import LoginPage from "./pages/LoginPage";
+import RegisterPage from "./pages/RegisterPage";
 import { idProducto } from "./utils/producto";
 
 function App() {
@@ -50,6 +52,8 @@ function App() {
             element={<ProductDetail onAgregar={agregarAlCarrito} />}
           />
           <Route path="/contacto" element={<ContactForm />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/registro" element={<RegisterPage />} />
           <Route path="/admin/crear-producto" element={<CrearProducto />} />
           <Route
             path="/admin/editar-producto/:id"
