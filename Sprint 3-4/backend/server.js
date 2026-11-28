@@ -10,6 +10,8 @@ const errorHandler = require('./middlewares/errorHandler');
 
 // Importo las rutas
 const productosRouter = require('./routes/productos');
+const authRouter = require('./routes/auth');
+const pedidosRouter = require('./routes/pedidos');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -43,8 +45,27 @@ app.use(logger);
 // Middleware para parsear el cuerpo de peticiones en formato JSON
 app.use(express.json());
 
+// Endpoint de bienvenida / health check para Render y monitorización
+app.get('/', (req, res) => {
+  res.json({
+    nombre: 'API Mueblería Hermanos Jota',
+    estado: 'online',
+    version: '1.0.0',
+    endpoints: {
+      productos: '/api/productos',
+      autenticacion: '/api/auth',
+      pedidos: '/api/pedidos',
+    },
+  });
+});
+
 // Montaje de rutas
 app.use('/api/productos', productosRouter);
+app.use('/api/products', productosRouter); // Alias en inglés según guías
+app.use('/api/auth', authRouter);
+app.use('/api/users', authRouter); // Alias para compatibilidad con las guías de clase
+app.use('/api/pedidos', pedidosRouter);
+app.use('/api/orders', pedidosRouter); // Alias en inglés según guías
 
 // Middleware para rutas no encontradas (404)
 app.use(notFound);
