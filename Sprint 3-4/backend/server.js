@@ -45,6 +45,20 @@ app.use(logger);
 // Middleware para parsear el cuerpo de peticiones en formato JSON
 app.use(express.json());
 
+// Endpoint de bienvenida / health check para Render y monitorización
+app.get('/', (req, res) => {
+  res.json({
+    nombre: 'API Mueblería Hermanos Jota',
+    estado: 'online',
+    version: '1.0.0',
+    endpoints: {
+      productos: '/api/productos',
+      autenticacion: '/api/auth',
+      pedidos: '/api/pedidos',
+    },
+  });
+});
+
 // Montaje de rutas
 app.use('/api/productos', productosRouter);
 app.use('/api/products', productosRouter); // Alias en inglés según guías
