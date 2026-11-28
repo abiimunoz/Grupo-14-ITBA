@@ -11,6 +11,7 @@ const errorHandler = require('./middlewares/errorHandler');
 // Importo las rutas
 const productosRouter = require('./routes/productos');
 const authRouter = require('./routes/auth');
+const pedidosRouter = require('./routes/pedidos');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -46,8 +47,11 @@ app.use(express.json());
 
 // Montaje de rutas
 app.use('/api/productos', productosRouter);
+app.use('/api/products', productosRouter); // Alias en inglés según guías
 app.use('/api/auth', authRouter);
 app.use('/api/users', authRouter); // Alias para compatibilidad con las guías de clase
+app.use('/api/pedidos', pedidosRouter);
+app.use('/api/orders', pedidosRouter); // Alias en inglés según guías
 
 // Middleware para rutas no encontradas (404)
 app.use(notFound);
