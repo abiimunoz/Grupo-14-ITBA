@@ -88,7 +88,7 @@ function LoginPage() {
 
       <p>
         ¿No tenés cuenta?{" "}
-        <Link to="/registro" className="auth-enlace">
+        <Link to="/registro" state={location.state} className="auth-enlace">
           Registrate
         </Link>
       </p>
