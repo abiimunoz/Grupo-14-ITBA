@@ -48,6 +48,12 @@ function NavBar({ cantidadCarrito }) {
           {!loading && currentUser ? (
             <>
               <li>
+                <NavLink to="/perfil">Perfil</NavLink>
+              </li>
+              <li>
+                <NavLink to="/mis-pedidos">Mis pedidos</NavLink>
+              </li>
+              <li>
                 <span className="nav-saludo">
                   Hola, {currentUser.nombre || currentUser.username}
                 </span>

@@ -1,18 +1,20 @@
 import { useState } from "react";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import "./AuthPages.css";
 
 function LoginPage() {
   const { currentUser, login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const destino = location.state?.from?.pathname ?? "/";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
   const [enviando, setEnviando] = useState(false);
 
   if (currentUser) {
-    return <Navigate to="/" replace />;
+    return <Navigate to={destino} replace />;
   }
 
   const handleSubmit = async (evento) => {
@@ -27,7 +29,7 @@ function LoginPage() {
 
     try {
       await login(email, password);
-      navigate("/");
+      navigate(destino, { replace: true });
     } catch (err) {
       setError(err.message || "Error");
     } finally {

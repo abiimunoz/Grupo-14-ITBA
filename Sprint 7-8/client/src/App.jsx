@@ -11,6 +11,9 @@ import EditarProducto from "./pages/EditarProducto";
 import PaginaNoEncontrada from "./pages/PaginaNoEncontrada";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
+import PerfilPage from "./pages/PerfilPage";
+import MisPedidosPage from "./pages/MisPedidosPage";
+import ProtectedRoute from "./components/ProtectedRoute";
 import { idProducto } from "./utils/producto";
 
 function App() {
@@ -54,6 +57,22 @@ function App() {
           <Route path="/contacto" element={<ContactForm />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/registro" element={<RegisterPage />} />
+          <Route
+            path="/perfil"
+            element={
+              <ProtectedRoute>
+                <PerfilPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/mis-pedidos"
+            element={
+              <ProtectedRoute>
+                <MisPedidosPage />
+              </ProtectedRoute>
+            }
+          />
           <Route path="/admin/crear-producto" element={<CrearProducto />} />
           <Route
             path="/admin/editar-producto/:id"

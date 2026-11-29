@@ -1,0 +1,66 @@
+.perfil-datos {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 24px;
+  max-width: 520px;
+}
+
+.perfil-datos dt {
+  font-weight: 600;
+  color: var(--sage-dark);
+}
+
+.perfil-datos dd {
+  margin: 0;
+}
+
+.cuenta-exito {
+  padding: 12px 16px;
+  border-radius: 8px;
+  background-color: rgba(47, 62, 52, 0.08);
+  color: var(--sage-dark);
+  font-weight: 600;
+}
+
+.pedidos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pedido {
+  padding: var(--espacio);
+  border: 1px solid rgba(47, 62, 52, 0.12);
+  border-radius: 8px;
+  background-color: var(--crema);
+}
+
+.pedido__encabezado {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+  color: var(--sage-dark);
+}
+
+.pedido__estado {
+  text-transform: capitalize;
+  color: var(--burnt-sienna);
+}
+
+.pedido__direccion {
+  color: var(--texto-suave);
+}
+
+.pedido__items {
+  padding-left: 20px;
+}
+
+.pedido__total {
+  margin: 0;
+  font-weight: 700;
+  color: var(--burnt-sienna);
+}
