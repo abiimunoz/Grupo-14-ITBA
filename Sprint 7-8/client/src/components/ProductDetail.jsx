@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { useCart } from "../context/CartContext";
 import { API_URL } from "../utils/api";
 import { idProducto, rutaImagen } from "../utils/producto";
 import "./ProductDetail.css";
@@ -17,7 +18,8 @@ function obtenerSpec(producto, etiqueta) {
   return spec?.valor;
 }
 
-function ProductDetail({ onAgregar }) {
+function ProductDetail() {
+  const { addItemToCart } = useCart();
   const { id } = useParams();
   const navigate = useNavigate();
   const [producto, setProducto] = useState(null);
@@ -66,7 +68,7 @@ function ProductDetail({ onAgregar }) {
   }
 
   const handleAgregar = () => {
-    onAgregar(producto);
+    addItemToCart(producto);
     setAgregado(true);
     setTimeout(() => setAgregado(false), 2000);
   };

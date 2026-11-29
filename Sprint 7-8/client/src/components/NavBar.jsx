@@ -1,9 +1,11 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { useCart } from "../context/CartContext";
 import "../pages/AuthPages.css";
 
-function NavBar({ cantidadCarrito }) {
+function NavBar() {
   const { currentUser, loading, logout } = useAuth();
+  const { totalItems } = useCart();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -48,6 +50,12 @@ function NavBar({ cantidadCarrito }) {
           {!loading && currentUser ? (
             <>
               <li>
+                <NavLink to="/perfil">Perfil</NavLink>
+              </li>
+              <li>
+                <NavLink to="/mis-pedidos">Mis pedidos</NavLink>
+              </li>
+              <li>
                 <span className="nav-saludo">
                   Hola, {currentUser.nombre || currentUser.username}
                 </span>
@@ -66,10 +74,14 @@ function NavBar({ cantidadCarrito }) {
         </ul>
       </nav>
 
-      <div className="carrito">
+      <NavLink
+        to="/carrito"
+        className="carrito"
+        aria-label={`Ver carrito (${totalItems} productos)`}
+      >
         🛒
-        <span className="contador-carrito">{cantidadCarrito}</span>
-      </div>
+        <span className="contador-carrito">{totalItems}</span>
+      </NavLink>
     </header>
   );
 }

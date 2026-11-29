@@ -1,11 +1,13 @@
 import { useState } from "react";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import "./AuthPages.css";
 
 function RegisterPage() {
   const { currentUser, register } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const destino = location.state?.from?.pathname ?? "/";
   const [username, setUsername] = useState("");
   const [nombre, setNombre] = useState("");
   const [email, setEmail] = useState("");
@@ -14,7 +16,7 @@ function RegisterPage() {
   const [enviando, setEnviando] = useState(false);
 
   if (currentUser) {
-    return <Navigate to="/" replace />;
+    return <Navigate to={destino} replace />;
   }
 
   const handleSubmit = async (evento) => {
@@ -34,7 +36,7 @@ function RegisterPage() {
 
     try {
       await register({ username, nombre, email, password });
-      navigate("/");
+      navigate(destino, { replace: true });
     } catch (err) {
       setError(err.message || "Error");
     } finally {
@@ -119,7 +121,7 @@ function RegisterPage() {
 
       <p>
         ¿Ya tenés cuenta?{" "}
-        <Link to="/login" className="auth-enlace">
+        <Link to="/login" state={location.state} className="auth-enlace">
           Iniciá sesión
         </Link>
       </p>
