@@ -68,6 +68,31 @@
   background-color: #8a4020;
 }
 
+.product-card__acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  /* Empuja los botones al fondo de la tarjeta */
+  margin-top: auto;
+}
+
+.product-card__acciones .product-card__boton {
+  margin-top: 0;
+  text-align: center;
+  text-decoration: none;
+}
+
+.product-card__boton--secundario {
+  background-color: transparent;
+  border: 1px solid var(--burnt-sienna);
+  color: var(--burnt-sienna);
+}
+
+.product-card__boton--secundario:hover {
+  background-color: var(--burnt-sienna);
+  color: var(--blanco);
+}
+
 .product-card__boton:focus-visible {
   outline: 2px solid var(--sage-dark);
   outline-offset: 2px;
