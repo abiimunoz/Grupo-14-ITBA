@@ -34,9 +34,11 @@ function NavBar() {
           <li>
             <NavLink to="/contacto">Contacto</NavLink>
           </li>
-          <li>
-            <NavLink to="/admin/crear-producto">Nuevo producto</NavLink>
-          </li>
+          {!loading && currentUser?.rol === "admin" ? (
+            <li>
+              <NavLink to="/admin/crear-producto">Nuevo producto</NavLink>
+            </li>
+          ) : null}
           {!loading && !currentUser ? (
             <>
               <li>

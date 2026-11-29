@@ -1,7 +1,7 @@
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
-function ProtectedRoute({ children }) {
+function ProtectedRoute({ children, soloAdmin = false }) {
   const { currentUser, loading } = useAuth();
   const location = useLocation();
 
@@ -16,6 +16,17 @@ function ProtectedRoute({ children }) {
 
   if (!currentUser) {
     return <Navigate to="/login" replace state={{ from: location }} />;
+  }
+
+  if (soloAdmin && currentUser.rol !== "admin") {
+    return (
+      <section className="pagina">
+        <h1>Acceso restringido</h1>
+        <p className="form-error" role="alert">
+          Esta sección es solo para administradores.
+        </p>
+      </section>
+    );
   }
 
   return children;

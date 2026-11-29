@@ -1,7 +1,8 @@
 import { Fragment, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
-import { API_URL } from "../utils/api";
+import { API_URL, headersConToken, mensajeErrorAuth } from "../utils/api";
 import { idProducto, rutaImagen } from "../utils/producto";
 import "./ProductDetail.css";
 import "./ProductForm.css";
@@ -20,6 +21,8 @@ function obtenerSpec(producto, etiqueta) {
 
 function ProductDetail() {
   const { addItemToCart } = useCart();
+  const { currentUser, token } = useAuth();
+  const esAdmin = currentUser?.rol === "admin";
   const { id } = useParams();
   const navigate = useNavigate();
   const [producto, setProducto] = useState(null);
@@ -85,9 +88,15 @@ function ProductDetail() {
     try {
       const respuesta = await fetch(`${API_URL}/api/productos/${id}`, {
         method: "DELETE",
+        headers: headersConToken(token),
       });
 
       if (!respuesta.ok) {
+        const mensaje = mensajeErrorAuth(respuesta.status);
+        if (mensaje) {
+          setError(mensaje);
+          return;
+        }
         throw new Error(`El servidor respondió ${respuesta.status}`);
       }
 
@@ -135,9 +144,7 @@ function ProductDetail() {
 
           <p className="producto-precio">${precioFormateado}</p>
 
-          {producto.stock != null ? (
-            <p>Stock: {producto.stock}</p>
-          ) : null}
+          {producto.stock != null ? <p>Stock: {producto.stock}</p> : null}
 
           {medidas || materiales || producto.specs?.length ? (
             <dl className="producto-specs">
@@ -186,21 +193,23 @@ function ProductDetail() {
             ) : null}
           </div>
 
-          <div className="acciones-admin">
-            <Link
-              to={`/admin/editar-producto/${idActual}`}
-              className="btn-secundario"
-            >
-              Editar
-            </Link>
-            <button
-              type="button"
-              className="btn-peligro"
-              onClick={handleEliminar}
-            >
-              Eliminar
-            </button>
-          </div>
+          {esAdmin ? (
+            <div className="acciones-admin">
+              <Link
+                to={`/admin/editar-producto/${idActual}`}
+                className="btn-secundario"
+              >
+                Editar
+              </Link>
+              <button
+                type="button"
+                className="btn-peligro"
+                onClick={handleEliminar}
+              >
+                Eliminar
+              </button>
+            </div>
+          ) : null}
         </div>
       </div>
     </section>

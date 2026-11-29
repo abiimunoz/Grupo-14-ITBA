@@ -45,10 +45,21 @@ function App() {
               </ProtectedRoute>
             }
           />
-          <Route path="/admin/crear-producto" element={<CrearProducto />} />
+          <Route
+            path="/admin/crear-producto"
+            element={
+              <ProtectedRoute soloAdmin>
+                <CrearProducto />
+              </ProtectedRoute>
+            }
+          />
           <Route
             path="/admin/editar-producto/:id"
-            element={<EditarProducto />}
+            element={
+              <ProtectedRoute soloAdmin>
+                <EditarProducto />
+              </ProtectedRoute>
+            }
           />
           <Route path="*" element={<PaginaNoEncontrada />} />
         </Routes>

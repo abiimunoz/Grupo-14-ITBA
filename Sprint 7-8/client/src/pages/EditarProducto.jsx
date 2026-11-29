@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import ProductForm from "../components/ProductForm";
-import { API_URL } from "../utils/api";
+import { useAuth } from "../context/AuthContext";
+import { API_URL, headersConToken, mensajeErrorAuth } from "../utils/api";
 import { PRODUCTO_VACIO, productoAFormulario } from "../utils/producto";
 
 function EditarProducto() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { token } = useAuth();
   const [valorInicial, setValorInicial] = useState(PRODUCTO_VACIO);
   const [cargando, setCargando] = useState(true);
   const [enviando, setEnviando] = useState(false);
@@ -35,11 +37,16 @@ function EditarProducto() {
     try {
       const respuesta = await fetch(`${API_URL}/api/productos/${id}`, {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
+        headers: headersConToken(token),
         body: JSON.stringify(datos),
       });
 
       if (!respuesta.ok) {
+        const mensaje = mensajeErrorAuth(respuesta.status);
+        if (mensaje) {
+          setError(mensaje);
+          return;
+        }
         throw new Error(`El servidor respondió ${respuesta.status}`);
       }
 
