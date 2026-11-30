@@ -10,10 +10,9 @@
 - Juan Cruz Sosa Guevara
 
 ## Links del Proyecto
-- **Web (Sprints 7 y 8, versión final):** https://<completar>.vercel.app
+- **Web (Sprints 7 y 8, versión final):** https://grupo14sprint56.vercel.app/
 - **API en producción (Render):** https://muebleria-hermanos-jota-backend-wbyx.onrender.com
 - **GitHub:** https://github.com/abiimunoz/Grupo-14-ITBA
-- Versiones anteriores: [Sprints 1 y 2](https://grupo-14-itba-gamma.vercel.app/) · [Sprints 5 y 6](https://grupo14sprint56.vercel.app/)
 
 > El backend está en el plan gratuito de Render: si estuvo un rato sin uso, la primera petición puede tardar hasta un minuto mientras el servidor arranca.
 
@@ -220,5 +219,3 @@ Ejemplo de cuerpo para `POST` y `PUT`:
 ### Base de datos — MongoDB Atlas
 Cluster en la nube con las colecciones `products`, `users` y `orders`. El acceso desde Render se habilita en **Network Access** de Atlas.
 
-## Sprints 1 y 2
-La primera versión del sitio está en la carpeta `Sprint 1-2`. Para verla, abrí `Sprint 1-2/index.html` con Live Server (o cualquier servidor local).
